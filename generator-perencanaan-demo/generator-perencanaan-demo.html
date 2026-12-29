@@ -1,0 +1,800 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Generator Perencanaan Pembelajaran Mendalam — Merdeka Sinau</title>
+<style>
+:root{
+  --navy:#0b2e4f; --navy2:#0e3d66; --teal:#0e7c7b; --teal-d:#095e5d;
+  --gold:#e8a91c; --gold-soft:#fdf3d7; --ink:#17242f; --muted:#5a6b78;
+  --line:#d8e2e9; --bg:#eef3f6; --card:#ffffff; --soft:#e8f4f3;
+  --radius:16px; --shadow:0 10px 30px rgba(11,46,79,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px 64px}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 55%,var(--teal-d) 130%);color:#fff;padding:44px 0 38px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;border:46px solid rgba(232,169,28,.16)}
+.hero::before{content:"";position:absolute;right:70px;bottom:-150px;width:260px;height:260px;border-radius:50%;border:34px solid rgba(255,255,255,.07)}
+.hero .wrap{padding-bottom:0;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:#ffd97a}
+.brand .mark{width:38px;height:38px;border-radius:10px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-family:Georgia,serif;font-size:1.25rem;font-weight:700;letter-spacing:0}
+.hero h1{font-size:clamp(1.9rem,5vw,3.1rem);margin:18px 0 12px;max-width:18ch}
+.hero h1 em{color:#ffd97a;font-style:normal}
+.hero p.lead{max-width:62ch;color:#d7e6f2;margin:0 0 26px;font-size:1.05rem}
+.prinsip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.prinsip div{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+.prinsip b{display:block;font-size:1.02rem;color:#fff}
+.prinsip span{font-size:.88rem;color:#c9dcea}
+.tigam{display:flex;align-items:stretch;gap:0;flex-wrap:wrap}
+.tigam .step{background:#fff;color:var(--navy);border-radius:12px;padding:10px 18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.tigam .step small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.tigam .num{width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-size:.95rem;flex:none}
+.tigam .arrow{align-self:center;padding:0 10px;color:#ffd97a;font-size:1.3rem;font-weight:700}
+
+/* ---------- LAYOUT ---------- */
+section.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-top:22px}
+section.card>h2{font-size:1.35rem;color:var(--navy);display:flex;align-items:center;gap:12px}
+section.card>h2 .no{width:34px;height:34px;border-radius:10px;background:var(--navy);color:#ffd97a;display:grid;place-items:center;font-family:"Segoe UI",system-ui,sans-serif;font-size:1rem;flex:none}
+section.card>.sub{color:var(--muted);margin:8px 0 18px;font-size:.95rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid .full{grid-column:1/-1}
+label.f{display:block;font-weight:600;font-size:.92rem;color:var(--navy)}
+label.f small{display:block;font-weight:400;color:var(--muted);margin-top:2px}
+input[type=text],select,textarea{width:100%;margin-top:6px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fbfcfd;color:var(--ink);min-height:44px}
+textarea{resize:vertical;min-height:64px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal);background:#fff}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.93rem;min-height:48px}
+.checks label:has(input:checked){border-color:var(--teal);background:#dff0ee;font-weight:600}
+.checks input{width:20px;height:20px;margin-top:2px;accent-color:var(--teal);flex:none}
+
+/* presets */
+.presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.preset{text-align:left;background:linear-gradient(160deg,#fff,var(--gold-soft));border:1.5px solid #ecd9a0;border-radius:14px;padding:16px;color:var(--ink)}
+.preset:hover{border-color:var(--gold)}
+.preset .tag{display:inline-block;background:var(--navy);color:#ffd97a;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:3px 9px;border-radius:99px;text-transform:uppercase}
+.preset b{display:block;font-size:1.05rem;color:var(--navy);margin:9px 0 4px}
+.preset span{font-size:.87rem;color:var(--muted)}
+
+/* model syntax */
+.sintaks{background:var(--navy);color:#e6f0f8;border-radius:14px;padding:16px 18px;margin-top:6px}
+.sintaks b{color:#ffd97a}
+.sintaks ol{margin:8px 0 0;padding-left:22px}
+.sintaks li{margin:3px 0}
+.toggle{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:12px;padding:14px 16px;cursor:pointer;min-height:56px}
+.toggle input{width:24px;height:24px;accent-color:var(--teal);flex:none}
+.toggle b{color:var(--navy)}
+.toggle small{display:block;color:var(--muted)}
+
+/* actions */
+.generate-bar{position:sticky;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:20;margin-top:26px;background:var(--navy);border-radius:18px;padding:14px;box-shadow:0 16px 40px rgba(11,46,79,.35);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.generate-bar p{color:#c9dcea;margin:0;font-size:.9rem;flex:1;min-width:200px}
+.btn{border:none;border-radius:12px;padding:13px 22px;font-weight:700;font-size:1rem}
+.btn-gold{background:var(--gold);color:var(--navy)}
+.btn-gold:hover{background:#f4bc3e}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal-d)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:var(--teal)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar .btn{padding:11px 18px;font-size:.95rem}
+.note{background:var(--gold-soft);border:1.5px solid #ecd9a0;border-radius:14px;padding:16px 18px;font-size:.93rem}
+.note b{color:var(--navy)}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--navy);color:#fff;padding:13px 22px;border-radius:99px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- HASIL ---------- */
+#hasilWrap{display:none}
+#hasil{background:#fff;border:1px solid var(--line);border-radius:8px;padding:clamp(20px,4vw,48px);font-family:Georgia,"Times New Roman",serif;color:#1c1c1c;box-shadow:var(--shadow)}
+#hasil:focus{outline:2px solid var(--teal)}
+#hasil h1{font-size:1.45rem;text-align:center;text-transform:uppercase;letter-spacing:.02em}
+#hasil h2{font-size:1.12rem;color:var(--navy);border-bottom:2.5px solid var(--gold);padding-bottom:5px;margin:28px 0 12px}
+#hasil h3{font-size:1rem;color:var(--teal-d);margin:18px 0 8px}
+#hasil p{margin:8px 0}
+#hasil ul,#hasil ol{margin:8px 0;padding-left:24px}
+#hasil li{margin:4px 0}
+#hasil table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.93rem}
+#hasil th,#hasil td{border:1px solid #9db4c4;padding:8px 10px;vertical-align:top;text-align:left}
+#hasil th{background:#e8f0f6;color:var(--navy)}
+#hasil .ident th{width:30%}
+#hasil .tengah{text-align:center}
+#hasil .promptbox{background:#f4f8fa;border:1.5px dashed var(--teal);border-radius:10px;padding:16px 18px;white-space:pre-wrap;font-family:"Segoe UI",system-ui,sans-serif;font-size:.92rem}
+#hasil .ttd{margin-top:36px;text-align:right}
+#hasil .ttd .nama{margin-top:64px;font-weight:700;text-decoration:underline}
+footer{color:var(--muted);text-align:center;font-size:.88rem;margin-top:34px}
+footer b{color:var(--navy)}
+
+@media (max-width:680px){
+  .grid{grid-template-columns:1fr}
+  .prinsip{grid-template-columns:1fr}
+  .tigam{flex-direction:column;gap:8px}
+  .tigam .arrow{transform:rotate(90deg);padding:0}
+  section.card{padding:18px 16px}
+  #hasil table{font-size:.85rem}
+  #hasil th,#hasil td{padding:6px}
+}
+@page{
+  size:A4 portrait;
+  margin:17mm 15mm 18mm 15mm;
+  @bottom-left{content:"Merdeka Sinau — Rencana Pembelajaran Mendalam";font-family:"Segoe UI",system-ui,sans-serif;font-size:8pt;color:#5a6b78}
+  @bottom-right{content:"Halaman " counter(page) " dari " counter(pages);font-family:"Segoe UI",system-ui,sans-serif;font-size:8pt;color:#5a6b78}
+}
+@media print{
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  .hero,section.card,.generate-bar,.toolbar,.toast,footer,.no-print{display:none!important}
+  main.wrap,.wrap{padding:0!important;margin:0!important;max-width:none!important}
+  #hasilWrap{display:block!important;margin:0!important;padding:0!important;border:none!important;box-shadow:none!important;background:#fff!important}
+  #hasilWrap>h2,#hasilWrap>.sub{display:none!important}
+  #hasil{border:none;box-shadow:none;padding:0;border-radius:0;font-size:10.8pt;line-height:1.5;color:#1c1c1c}
+  #hasil:focus{outline:none}
+  #hasil h1{font-size:16pt;margin:0 0 6pt;break-after:avoid}
+  #hasil h2{font-size:12.5pt;margin:18pt 0 8pt;padding-bottom:4pt;break-after:avoid;break-inside:avoid}
+  #hasil h3{font-size:11pt;margin:12pt 0 5pt;break-after:avoid;break-inside:avoid}
+  #hasil p,#hasil li{orphans:3;widows:3}
+  #hasil p{margin:6pt 0}
+  #hasil ul,#hasil ol{margin:6pt 0}
+  #hasil li{margin:3pt 0;break-inside:avoid}
+  #hasil table{font-size:9.3pt;margin:8pt 0}
+  #hasil thead{display:table-header-group}
+  #hasil tr{break-inside:avoid}
+  #hasil th,#hasil td{padding:5pt 6pt}
+  #hasil .promptbox{font-size:9.3pt;line-height:1.45;padding:10pt 12pt}
+  #hasil .ttd{margin-top:28pt;break-inside:avoid}
+  #hasil .ttd .nama{margin-top:52pt}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="mark">M</span> Merdeka Sinau</div>
+    <h1>Generator Perencanaan <em>Pembelajaran Mendalam</em></h1>
+    <p class="lead">Susun Rencana Pembelajaran Mendalam (RPM) yang utuh dalam hitungan menit: dari identifikasi murid, desain, pengalaman belajar 3M, asesmen dan rubrik, LKPD, sampai prompt AI siap pakai — terintegrasi STEM dan HOTS bila Bapak/Ibu kehendaki.</p>
+    <div class="prinsip">
+      <div><b>Berkesadaran</b><span>Murid sadar tujuan, proses, dan makna belajarnya.</span></div>
+      <div><b>Bermakna</b><span>Materi terhubung dengan kehidupan nyata murid.</span></div>
+      <div><b>Menggembirakan</b><span>Suasana aman, menantang, dan menyenangkan.</span></div>
+    </div>
+    <div class="tigam" aria-label="Proses 3M">
+      <div class="step"><span class="num">1</span><span>Memahami<small>Menggali konsep &amp; masalah nyata</small></span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">2</span><span>Mengaplikasi<small>Menerapkan dalam karya/solusi</small></span></div>
+      <div class="arrow">→</div>
+      <div class="step"><span class="num">3</span><span>Merefleksi<small>Menilai proses &amp; hasil belajar</small></span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h2><span class="no">★</span> Contoh Cepat — Klik, Langsung Terisi</h2>
+    <p class="sub">Empat contoh nyata dari PAUD sampai SMA. Klik salah satu untuk mengisi seluruh formulir, lalu sesuaikan dengan kelas Bapak/Ibu.</p>
+    <div class="presets">
+      <button type="button" class="preset" data-preset="paud"><span class="tag">PAUD</span><b>Kebun Kecil Kami</b><span>Menanam &amp; merawat tanaman, mengamati pertumbuhan, bermain peran tukang kebun.</span></button>
+      <button type="button" class="preset" data-preset="sd"><span class="tag">SD · Kelas 5</span><b>Kantin Sehat Cepat</b><span>IPAS + Matematika: rata-rata &amp; grafik antrean kantin, 28 murid, biaya di bawah Rp50.000.</span></button>
+      <button type="button" class="preset" data-preset="smp"><span class="tag">SMP</span><b>Air Bersih Sekolah</b><span>IPA: merancang saringan air sederhana dan menguji kejernihannya (air hasil saringan tidak diminum).</span></button>
+      <button type="button" class="preset" data-preset="sma"><span class="tag">SMA</span><b>Jejak Karbon Kelas</b><span>Survei anonim kebiasaan kelas, menghitung perkiraan emisi, menyusun aksi pengurangan.</span></button>
+    </div>
+  </section>
+
+  <form id="formRPM" autocomplete="off">
+
+  <section class="card">
+    <h2><span class="no">1</span> Identitas</h2>
+    <p class="sub">Keterangan dasar yang tercantum pada kepala dokumen RPM.</p>
+    <div class="grid">
+      <label class="f">Nama guru<input type="text" id="guru" value="Rudolf A. Luhukay, S.T."></label>
+      <label class="f">Nama sekolah<input type="text" id="sekolah" placeholder="cth. SD MIMI Surabaya"></label>
+      <label class="f">Jenjang / Fase / Kelas<input type="text" id="jenjang" placeholder="cth. SD / Fase C / Kelas 5"></label>
+      <label class="f">Mata pelajaran<input type="text" id="mapel" placeholder="cth. IPAS"></label>
+      <label class="f">Semester<input type="text" id="semester" placeholder="cth. 1 (Ganjil)"></label>
+      <label class="f">Tahun pelajaran<input type="text" id="tahun" placeholder="cth. 2026/2027"></label>
+      <label class="f">Materi pokok<input type="text" id="materi" placeholder="cth. Data dan grafik dalam kehidupan sehari-hari"></label>
+      <label class="f">Topik kontekstual (masalah nyata)<input type="text" id="topik" placeholder="cth. Antrean kantin yang lama saat istirahat"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">2</span> Kotak Konteks Kelasku</h2>
+    <p class="sub">Sembilan baris penentu: dari kotak inilah seluruh rancangan — dan prompt AI — diturunkan. Semakin jujur isinya, semakin pas hasilnya.</p>
+    <div class="grid">
+      <label class="f">1. Jenjang / fase / kelas<input type="text" id="k1"></label>
+      <label class="f">2. Mata pelajaran<input type="text" id="k2"></label>
+      <label class="f">3. Kurikulum yang berlaku<input type="text" id="k3" placeholder="cth. Kurikulum Merdeka"></label>
+      <label class="f">4. Jumlah &amp; kondisi murid<input type="text" id="k4" placeholder="cth. 28 murid, kemampuan beragam"></label>
+      <label class="f">5. Bahan / sarana yang tersedia<input type="text" id="k5"></label>
+      <label class="f">6. Waktu yang tersedia<input type="text" id="k6" placeholder="cth. 2 × 70 menit"></label>
+      <label class="f full">7. Tujuan Pembelajaran (TP)<textarea id="k7" rows="2"></textarea></label>
+      <label class="f">8. Batasan biaya / keamanan<input type="text" id="k8" placeholder="cth. Biaya < Rp50.000; cuci tangan sebelum &amp; sesudah kegiatan"></label>
+      <label class="f">9. Pengguna solusi (untuk siapa karya murid)<input type="text" id="k9" placeholder="cth. Ibu kantin dan seluruh murid"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">3</span> Identifikasi</h2>
+    <p class="sub">Kenali murid dan materinya sebelum merancang kegiatan.</p>
+    <div class="grid">
+      <label class="f full">Kesiapan peserta didik<small>Pengetahuan awal, minat, kebutuhan belajar, dan keberagaman di kelas.</small><textarea id="kesiapan" rows="3"></textarea></label>
+      <label class="f full">Karakteristik materi<small>Sifat materi: konkret/abstrak, prasyarat, miskonsepsi yang sering muncul.</small><textarea id="karakter" rows="3"></textarea></label>
+    </div>
+    <label class="f" style="margin-top:16px">Dimensi Profil Lulusan yang dituju<small>Pilih yang paling relevan — tidak harus semua.</small></label>
+    <div class="checks" id="dimensi">
+      <label><input type="checkbox" value="Keimanan dan Ketakwaan terhadap Tuhan YME">Keimanan dan Ketakwaan terhadap Tuhan YME</label>
+      <label><input type="checkbox" value="Kewargaan">Kewargaan</label>
+      <label><input type="checkbox" value="Penalaran Kritis">Penalaran Kritis</label>
+      <label><input type="checkbox" value="Kreativitas">Kreativitas</label>
+      <label><input type="checkbox" value="Kolaborasi">Kolaborasi</label>
+      <label><input type="checkbox" value="Kemandirian">Kemandirian</label>
+      <label><input type="checkbox" value="Kesehatan">Kesehatan</label>
+      <label><input type="checkbox" value="Komunikasi">Komunikasi</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><span class="no">4</span> Desain Pembelajaran</h2>
+    <p class="sub">Capaian, tujuan, model, dan tingkat berpikir yang ditargetkan.</p>
+    <div class="grid">
+      <label class="f full">Capaian Pembelajaran (CP)<small>Tempel CP dari dokumen resmi kurikulum yang berlaku di sekolah Bapak/Ibu.</small><textarea id="cp" rows="3" placeholder="Tempel CP resmi di sini…"></textarea></label>
+      <label class="f">Lintas disiplin ilmu<input type="text" id="lintas" placeholder="cth. Matematika (rata-rata &amp; grafik), Bahasa Indonesia (presentasi)"></label>
+      <label class="f">Level HOTS yang ditargetkan
+        <select id="hots">
+          <option value="C4">C4 — Menganalisis</option>
+          <option value="C5">C5 — Mengevaluasi</option>
+          <option value="C6" selected>C6 — Mencipta</option>
+        </select>
+      </label>
+      <label class="f full">Tujuan Pembelajaran (TP) terukur<textarea id="tp" rows="2"></textarea></label>
+      <label class="f">Model pembelajaran
+        <select id="model">
+          <option value="pjbl" selected>PjBL — Project Based Learning</option>
+          <option value="pbl">PBL — Problem Based Learning</option>
+          <option value="inquiry">Inquiry Learning</option>
+          <option value="discovery">Discovery Learning</option>
+          <option value="5e">Model 5E</option>
+          <option value="dt">Design Thinking</option>
+        </select>
+      </label>
+      <div>
+        <label class="toggle"><input type="checkbox" id="stem" checked><span><b>Integrasi STEM aktif</b><small>Menampilkan Peta STEM (Sains–Teknologi–Enjinering–Matematika) beserta bukti belajarnya.</small></span></label>
+      </div>
+      <div class="full sintaks" id="sintaksBox" aria-live="polite"></div>
+    </div>
+    <label class="f" style="margin-top:16px">Prinsip Pembelajaran Mendalam yang ditekankan</label>
+    <div class="checks" id="prinsip">
+      <label><input type="checkbox" value="Berkesadaran" checked>Berkesadaran</label>
+      <label><input type="checkbox" value="Bermakna" checked>Bermakna</label>
+      <label><input type="checkbox" value="Menggembirakan" checked>Menggembirakan</label>
+    </div>
+  </section>
+
+  <div class="generate-bar">
+    <p>Isian tersimpan otomatis di perangkat ini. Klik tombol untuk menyusun RPM lengkap A–H.</p>
+    <button type="button" class="btn btn-ghost" id="btnReset">Atur Ulang</button>
+    <button type="submit" class="btn btn-gold" id="btnBuat">Buat Rencana Lengkap</button>
+  </div>
+  </form>
+
+  <section class="card" id="hasilWrap">
+    <h2><span class="no">✓</span> Hasil Rencana Pembelajaran Mendalam</h2>
+    <p class="sub">Klik langsung pada dokumen untuk menyunting. Setelah pas, salin, unduh, atau cetak sebagai PDF.</p>
+    <div class="toolbar">
+      <button type="button" class="btn btn-teal" id="btnSalin">Salin Hasil</button>
+      <button type="button" class="btn btn-ghost" id="btnDoc">Unduh Word (.doc)</button>
+      <button type="button" class="btn btn-ghost" id="btnTxt">Unduh Teks (.txt)</button>
+      <button type="button" class="btn btn-teal" id="btnCetak">Unduh PDF (A4)</button>
+    </div>
+    <p class="sub" style="margin-top:-6px">Klik <b>Unduh PDF (A4)</b>, lalu pada jendela yang terbuka pilih tujuan <b>“Simpan sebagai PDF”</b>, kertas <b>A4</b>, margin <b>Default</b>, dan centang <b>Grafik latar belakang</b> agar warna tabel ikut tercetak. Hanya dokumen hasil ini yang masuk PDF, lengkap dengan nomor halaman.</p>
+    <div id="hasil" contenteditable="true" spellcheck="false" aria-label="Dokumen RPM, dapat disunting"></div>
+  </section>
+
+  <section class="card">
+    <div class="note">
+      <b>Catatan jujur sebelum memakai:</b> aplikasi ini menyusun kerangka RPM dari isian Bapak/Ibu sendiri — bukan AI yang terhubung ke internet. CP, fakta materi, keamanan kegiatan, dan rubrik <b>wajib diperiksa dan disesuaikan guru</b> sebelum digunakan. Jangan masukkan data pribadi murid (nama lengkap, alamat, nilai per anak) ke formulir maupun ke prompt AI.
+    </div>
+  </section>
+
+  <footer><b>Merdeka Sinau</b> — Generator Perencanaan Pembelajaran Mendalam · Berkesadaran · Bermakna · Menggembirakan</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+function v(id){ var el=$(id); return el ? el.value.trim() : ""; }
+function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(t._h); t._h=setTimeout(function(){ t.classList.remove("show"); }, Math.max(2600, msg.length*55)); }
+
+var MODELS = {
+  pjbl:{nama:"Project Based Learning (PjBL)", sintaks:[
+    ["Pertanyaan mendasar","Guru membuka dengan pertanyaan pemantik yang menantang terkait topik kontekstual."],
+    ["Mendesain perencanaan proyek","Kelompok merancang produk/solusi, pembagian tugas, dan kriteria keberhasilan."],
+    ["Menyusun jadwal","Kelompok menyusun jadwal kerja dan target tiap tahap."],
+    ["Memantau kemajuan proyek","Guru berkeliling memfasilitasi, memberi umpan balik, dan mencatat proses."],
+    ["Menguji hasil","Kelompok menguji/mempresentasikan produk kepada pengguna solusi dan menerima masukan."],
+    ["Mengevaluasi pengalaman","Kelompok merefleksi proses, kendala, dan perbaikan yang dilakukan."]]},
+  pbl:{nama:"Problem Based Learning (PBL)", sintaks:[
+    ["Orientasi pada masalah","Guru menyajikan masalah nyata; murid mengidentifikasi apa yang diketahui dan perlu dicari."],
+    ["Mengorganisasi belajar","Kelompok membagi tugas penyelidikan dan menyusun rencana."],
+    ["Penyelidikan terbimbing","Kelompok mengumpulkan data/bukti; guru membimbing dan mengajukan pertanyaan penuntun."],
+    ["Mengembangkan dan menyajikan karya","Kelompok menyusun solusi dan mempresentasikannya."],
+    ["Analisis dan evaluasi proses","Kelas menganalisis strategi pemecahan masalah dan mengevaluasi hasilnya."]]},
+  inquiry:{nama:"Inquiry Learning", sintaks:[
+    ["Orientasi","Guru memancing rasa ingin tahu dan menjelaskan tujuan penyelidikan."],
+    ["Merumuskan masalah","Murid merumuskan pertanyaan penyelidikan yang dapat diuji."],
+    ["Merumuskan hipotesis","Murid mengajukan dugaan sementara beserta alasannya."],
+    ["Mengumpulkan data","Murid mengamati/mengukur/mencatat data secara sistematis."],
+    ["Menguji hipotesis","Data dibandingkan dengan hipotesis; murid menarik kesimpulan sementara."],
+    ["Merumuskan kesimpulan","Kesimpulan dirumuskan berdasarkan bukti dan dikomunikasikan."]]},
+  discovery:{nama:"Discovery Learning", sintaks:[
+    ["Stimulasi","Guru memberi rangsangan (fenomena, gambar, pertanyaan) yang menimbulkan rasa ingin tahu."],
+    ["Identifikasi masalah","Murid mengidentifikasi dan merumuskan masalah dari rangsangan."],
+    ["Pengumpulan data","Murid mengumpulkan informasi/data yang relevan."],
+    ["Pengolahan data","Data diolah, dikelompokkan, dan ditafsirkan."],
+    ["Pembuktian","Murid memeriksa kembali dugaan dengan bukti yang terkumpul."],
+    ["Generalisasi","Murid menarik kesimpulan umum dan menerapkannya pada situasi baru."]]},
+  "5e":{nama:"Model 5E", sintaks:[
+    ["Engage (Mengaitkan)","Guru mengaitkan materi dengan pengalaman murid dan memunculkan pertanyaan."],
+    ["Explore (Menjelajahi)","Murid bereksplorasi/berpercobaan untuk mengumpulkan pengalaman dan data awal."],
+    ["Explain (Menjelaskan)","Murid menjelaskan temuan; guru meluruskan dan memberi istilah ilmiah."],
+    ["Elaborate (Mengembangkan)","Murid menerapkan konsep pada situasi baru yang lebih menantang."],
+    ["Evaluate (Mengevaluasi)","Guru dan murid menilai pemahaman melalui tugas/pertanyaan penutup."]]},
+  dt:{nama:"Design Thinking", sintaks:[
+    ["Empathize (Berempati)","Murid mengamati dan mewawancarai pengguna solusi untuk memahami kebutuhannya."],
+    ["Define (Merumuskan)","Kebutuhan pengguna dirumuskan menjadi pernyataan masalah yang jelas."],
+    ["Ideate (Menghasilkan ide)","Kelompok menghasilkan banyak ide solusi tanpa menilai dulu, lalu memilih yang terbaik."],
+    ["Prototype (Membuat purwarupa)","Ide terpilih diwujudkan menjadi purwarupa sederhana yang bisa diuji."],
+    ["Test (Menguji)","Purwarupa diuji kepada pengguna; masukan dipakai untuk perbaikan."]]}
+};
+var HOTS = {
+  C4:"C4 — Menganalisis: murid mengurai informasi, membandingkan, dan menemukan pola/hubungan berdasarkan bukti.",
+  C5:"C5 — Mengevaluasi: murid menilai kualitas solusi dengan kriteria yang jelas dan memberi alasan.",
+  C6:"C6 — Mencipta: murid menghasilkan karya/solusi baru yang orisinal dan bermanfaat bagi pengguna."
+};
+
+var PRESETS = {
+  paud:{
+    jenjang:"PAUD / Fase Fondasi / Kelompok B (5–6 tahun)", mapel:"Pembelajaran Tematik (Alam Sekitarku)", semester:"1 (Ganjil)", tahun:"2026/2027",
+    materi:"Tanaman dan cara merawatnya", topik:"Kebun kecil sekolah yang tanamannya layu karena jarang disiram",
+    k1:"PAUD / Fase Fondasi / Kelompok B", k2:"Tematik — Alam Sekitarku", k3:"Kurikulum Merdeka",
+    k4:"15 anak, aktif bergerak, senang bermain air dan tanah", k5:"Pot bekas, tanah, bibit kangkung, gayung kecil, label nama",
+    k6:"3 pertemuan × 60 menit", k7:"Anak mampu merawat tanaman sederhana dan menceritakan perubahan yang diamati.",
+    k8:"Biaya sangat rendah (bahan bekas); cuci tangan setelah bermain tanah; awasi penggunaan gayung air",
+    k9:"Seluruh anak dan guru di sekolah",
+    kesiapan:"Anak mengenal tanaman dari lingkungan rumah, suka menyiram, tetapi belum memahami kebutuhan air dan cahaya tanaman. Rentang perhatian 10–15 menit; belajar paling baik lewat bermain dan bergerak.",
+    karakter:"Materi sangat konkret dan dapat diamati langsung dari hari ke hari. Miskonsepsi umum: tanaman cukup disiram sekali saja. Perubahan pertumbuhan lambat sehingga perlu catatan gambar sederhana.",
+    dimensi:["Keimanan dan Ketakwaan terhadap Tuhan YME","Kesehatan","Kolaborasi","Komunikasi"],
+    cp:"(Tempel CP Fase Fondasi dari dokumen resmi — elemen: anak menunjukkan rasa ingin tahu dan merawat makhluk hidup di sekitarnya.)",
+    lintas:"Bahasa (bercerita), Matematika awal (menghitung daun), Seni (menggambar pertumbuhan)",
+    tp:"Melalui kegiatan menanam dan merawat kangkung, anak dapat menyebutkan kebutuhan tanaman dan menunjukkan perilaku merawat tanaman secara bergiliran.",
+    model:"pjbl", hots:"C4", stem:true
+  },
+  sd:{
+    jenjang:"SD / Fase C / Kelas 5", mapel:"IPAS", semester:"1 (Ganjil)", tahun:"2026/2027",
+    materi:"Data, rata-rata, dan grafik dalam kehidupan sehari-hari", topik:"Kantin Sehat Cepat — antrean kantin yang lama saat jam istirahat",
+    k1:"SD / Fase C / Kelas 5", k2:"IPAS (terpadu Matematika)", k3:"Kurikulum Merdeka",
+    k4:"28 murid, kemampuan berhitung beragam, antusias pada kegiatan lapangan", k5:"Stopwatch/HP guru, lembar pencatat, kertas grafik, spidol, penggaris",
+    k6:"2 × 70 menit", k7:"Murid mampu mengumpulkan data waktu antre, menghitung rata-rata, menyajikannya dalam grafik, dan mengusulkan perbaikan antrean kantin.",
+    k8:"Biaya < Rp50.000; cuci tangan sebelum dan sesudah pengamatan di kantin; tidak mengganggu pembeli lain",
+    k9:"Ibu kantin dan seluruh murid yang berbelanja",
+    kesiapan:"Murid sudah mengenal penjumlahan dan pembagian, pernah membaca diagram batang sederhana, dan mengalami sendiri antrean kantin setiap hari. Sebagian masih kesulitan membagi bilangan besar dan memilih skala grafik.",
+    karakter:"Materi abstrak (rata-rata) menjadi konkret karena data berasal dari pengalaman murid sendiri. Miskonsepsi umum: rata-rata dianggap nilai yang paling sering muncul. Perlu penekanan bahwa data harus dicatat jujur apa adanya.",
+    dimensi:["Penalaran Kritis","Kolaborasi","Komunikasi","Kesehatan"],
+    cp:"(Tempel CP Fase C IPAS/Matematika dari dokumen resmi — murid menyajikan dan menafsirkan data dalam bentuk tabel dan diagram untuk menyelesaikan masalah sehari-hari.)",
+    lintas:"Matematika (rata-rata & grafik), Bahasa Indonesia (presentasi usulan), PJOK/Kesehatan (jajanan sehat)",
+    tp:"Melalui pengamatan antrean kantin, murid dapat mengumpulkan data, menghitung rata-rata waktu tunggu, menyajikannya dalam grafik, dan mengusulkan satu perbaikan yang didukung data.",
+    model:"pjbl", hots:"C6", stem:true
+  },
+  smp:{
+    jenjang:"SMP / Fase D / Kelas 8", mapel:"IPA", semester:"1 (Ganjil)", tahun:"2026/2027",
+    materi:"Pemisahan campuran dan kualitas air", topik:"Air Bersih Sekolah — air keran sekolah yang keruh setelah hujan",
+    k1:"SMP / Fase D / Kelas 8", k2:"IPA", k3:"Kurikulum Merdeka",
+    k4:"32 murid dalam 8 kelompok, terbiasa praktikum sederhana", k5:"Botol plastik bekas, pasir, kerikil, ijuk/kapas, arang, gelas ukur, air keruh contoh",
+    k6:"3 × 40 menit", k7:"Murid mampu merancang saringan air sederhana, menguji kejernihan hasilnya, dan menjelaskan prinsip pemisahan campuran yang bekerja.",
+    k8:"Biaya rendah (bahan bekas); air hasil saringan TIDAK untuk diminum; cuci tangan setelah praktikum; buang sisa bahan pada tempatnya",
+    k9:"Warga sekolah (sebagai model edukasi air bersih, bukan air minum)",
+    kesiapan:"Murid mengenal campuran homogen/heterogen dan pernah melakukan penyaringan sederhana. Sebagian mengira air jernih berarti air aman diminum — miskonsepsi ini harus diluruskan tegas.",
+    karakter:"Materi konkret dan teramati, tetapi konsep keamanan air bersifat abstrak. Perlu pembeda jelas antara jernih secara fisik dan aman secara mikrobiologis.",
+    dimensi:["Penalaran Kritis","Kreativitas","Kolaborasi","Kesehatan"],
+    cp:"(Tempel CP Fase D IPA dari dokumen resmi — murid menganalisis sifat zat dan pemisahan campuran serta menerapkannya untuk menyelesaikan masalah lingkungan.)",
+    lintas:"Matematika (volume & laju aliran), Bahasa Indonesia (laporan praktikum), IPS (akses air bersih)",
+    tp:"Melalui perancangan saringan air sederhana, murid dapat menjelaskan prinsip filtrasi, menguji kejernihan air hasil saringan, dan mengevaluasi rancangannya berdasarkan data pengamatan.",
+    model:"dt", hots:"C5", stem:true
+  },
+  sma:{
+    jenjang:"SMA / Fase F / Kelas 11", mapel:"Geografi / Projek Penguatan Profil Pelajar Pancasila", semester:"1 (Ganjil)", tahun:"2026/2027",
+    materi:"Perubahan iklim dan jejak karbon", topik:"Jejak Karbon Kelas — kebiasaan harian kelas yang menyumbang emisi",
+    k1:"SMA / Fase F / Kelas 11", k2:"Geografi (terpadu Projek)", k3:"Kurikulum Merdeka",
+    k4:"36 murid, akrab dengan gawai dan spreadsheet dasar", k5:"Formulir survei anonim, spreadsheet, kalkulator emisi sederhana dari sumber resmi",
+    k6:"4 × 45 menit", k7:"Murid mampu memetakan sumber emisi kelas melalui survei anonim, memperkirakan jejak karbonnya, dan menyusun aksi pengurangan yang terukur.",
+    k8:"Tanpa biaya khusus; survei WAJIB anonim — tanpa nama dan data pribadi; hasil hanya ditampilkan sebagai data gabungan kelas",
+    k9:"Warga kelas dan sekolah",
+    kesiapan:"Murid memahami konsep gas rumah kaca secara umum dan mampu mengolah data sederhana di spreadsheet. Sebagian belum membedakan data pribadi dan data anonim.",
+    karakter:"Materi global dan abstrak, didekatkan lewat data kebiasaan kelas sendiri. Angka emisi bersifat perkiraan — murid perlu memahami keterbatasan model perhitungan.",
+    dimensi:["Kewargaan","Penalaran Kritis","Kemandirian","Komunikasi"],
+    cp:"(Tempel CP Fase F dari dokumen resmi — murid menganalisis isu lingkungan global dan merancang aksi nyata di lingkungannya.)",
+    lintas:"Matematika (statistik & grafik), Informatika (spreadsheet), Bahasa Indonesia (kampanye)",
+    tp:"Melalui survei anonim dan pengolahan data kelas, murid dapat memperkirakan jejak karbon kelas, mengevaluasi sumber emisi terbesar, dan merancang aksi pengurangan yang realistis.",
+    model:"inquiry", hots:"C5", stem:true
+  }
+};
+
+var FIELDS = ["guru","sekolah","jenjang","mapel","semester","tahun","materi","topik",
+  "k1","k2","k3","k4","k5","k6","k7","k8","k9","kesiapan","karakter","cp","lintas","tp","model","hots"];
+var LS_KEY = "rpm-merdeka-sinau-v1";
+
+function checkedValues(boxId){
+  var out=[]; var boxes=$(boxId).querySelectorAll("input:checked");
+  for(var i=0;i<boxes.length;i++) out.push(boxes[i].value);
+  return out;
+}
+function setChecked(boxId, values){
+  var boxes=$(boxId).querySelectorAll("input");
+  for(var i=0;i<boxes.length;i++) boxes[i].checked = values.indexOf(boxes[i].value) >= 0;
+}
+function renderSintaks(){
+  var m = MODELS[v("model")] || MODELS.pjbl;
+  var html = "<b>Sintaks " + esc(m.nama) + ":</b><ol>";
+  m.sintaks.forEach(function(s){ html += "<li><b>" + esc(s[0]) + "</b> — " + esc(s[1]) + "</li>"; });
+  html += "</ol>";
+  $("sintaksBox").innerHTML = html;
+}
+function applyPreset(key, silent){
+  var p = PRESETS[key]; if(!p) return;
+  Object.keys(p).forEach(function(k){
+    if(k==="dimensi") setChecked("dimensi", p.dimensi);
+    else if(k==="stem") $("stem").checked = !!p.stem;
+    else if($(k)) $(k).value = p[k];
+  });
+  setChecked("prinsip", ["Berkesadaran","Bermakna","Menggembirakan"]);
+  renderSintaks(); save();
+  if(!silent) toast("Contoh terisi — silakan sesuaikan dengan kelas Bapak/Ibu.");
+}
+function save(){
+  try{
+    var data={};
+    FIELDS.forEach(function(id){ data[id]=v(id); });
+    data.stem=$("stem").checked;
+    data.dimensi=checkedValues("dimensi");
+    data.prinsip=checkedValues("prinsip");
+    localStorage.setItem(LS_KEY, JSON.stringify(data));
+  }catch(e){}
+}
+function restore(){
+  try{
+    var raw=localStorage.getItem(LS_KEY);
+    if(!raw) return false;
+    var d=JSON.parse(raw);
+    FIELDS.forEach(function(id){ if(d[id]!=null && $(id)) $(id).value=d[id]; });
+    if(typeof d.stem==="boolean") $("stem").checked=d.stem;
+    if(d.dimensi) setChecked("dimensi", d.dimensi);
+    if(d.prinsip) setChecked("prinsip", d.prinsip);
+    return true;
+  }catch(e){ return false; }
+}
+
+function li(items){ return items.map(function(x){ return "<li>"+x+"</li>"; }).join(""); }
+
+function generate(){
+  var guru=v("guru")||"—", sekolah=v("sekolah")||"—", jenjang=v("jenjang")||"—",
+      mapel=v("mapel")||"—", semester=v("semester")||"—", tahun=v("tahun")||"—",
+      materi=v("materi")||"—", topik=v("topik")||"—";
+  var model = MODELS[v("model")] || MODELS.pjbl;
+  var hots = HOTS[v("hots")] || HOTS.C4;
+  var stemOn = $("stem").checked;
+  var dimensi = checkedValues("dimensi");
+  var prinsip = checkedValues("prinsip");
+  var tp = v("tp") || v("k7") || "—";
+
+  var sintaksRows = model.sintaks.map(function(s,i){
+    return "<tr><td><b>"+(i+1)+". "+esc(s[0])+"</b><br>"+esc(s[1])+"</td>"+
+      "<td>Guru memfasilitasi tahap <b>"+esc(s[0].toLowerCase())+"</b> dengan pertanyaan penuntun, memantau tiap kelompok, dan memberi umpan balik singkat tanpa mengambil alih pekerjaan murid.</td>"+
+      "<td>Catatan proses kelompok pada LKPD tahap "+(i+1)+".</td></tr>";
+  }).join("");
+
+  var stemSection = stemOn ?
+    "<h2>Peta STEM</h2>"+
+    "<table><thead><tr><th style='width:18%'>Unsur</th><th>Peran dalam pembelajaran</th><th style='width:30%'>Bukti belajar murid</th></tr></thead><tbody>"+
+    "<tr><td><b>S — Sains</b></td><td>Konsep inti materi «"+esc(materi)+"» yang menjelaskan mengapa masalah «"+esc(topik)+"» terjadi.</td><td>Penjelasan tertulis murid tentang konsep yang dipakai, didukung data pengamatan.</td></tr>"+
+    "<tr><td><b>T — Teknologi</b></td><td>Alat bantu yang tersedia di kelas ("+esc(v("k5")||"alat sederhana yang ada")+"), dipakai secara tepat dan aman.</td><td>Catatan alat yang digunakan dan alasan pemilihannya.</td></tr>"+
+    "<tr><td><b>E — Enjinering</b></td><td>Proses merancang solusi: menentukan kriteria, membuat rancangan, menguji, lalu memperbaikinya.</td><td>Sketsa/rancangan awal, hasil uji, dan catatan perbaikan.</td></tr>"+
+    "<tr><td><b>M — Matematika</b></td><td>Pengukuran, perhitungan, dan penyajian data (tabel/grafik) untuk mengambil keputusan.</td><td>Tabel data, perhitungan, dan grafik hasil olahan murid.</td></tr></tbody></table>"
+    : "<h2>Peta STEM</h2><p>Integrasi STEM tidak diaktifkan pada rancangan ini. Pembelajaran tetap berpusat pada pemecahan masalah kontekstual dengan model "+esc(model.nama)+".</p>";
+
+  var promptAI =
+"Tujuan: Bantu saya menyempurnakan rancangan pembelajaran mendalam tentang «"+topik+"» ("+materi+").\n"+
+"Konteks kelas saya: "+(v("k1")||jenjang)+", mata pelajaran "+(v("k2")||mapel)+", kurikulum "+(v("k3")||"Kurikulum Merdeka")+
+". Murid: "+(v("k4")||"—")+". Sarana: "+(v("k5")||"—")+". Waktu: "+(v("k6")||"—")+
+". Tujuan pembelajaran: "+tp+" Batasan: "+(v("k8")||"—")+". Pengguna solusi: "+(v("k9")||"—")+".\n"+
+"Tugas: Berikan (1) tiga pertanyaan pemantik, (2) langkah kegiatan Memahami–Mengaplikasi–Merefleksi dengan model "+model.nama+
+", (3) antisipasi miskonsepsi murid, dan (4) ide diferensiasi untuk murid yang cepat dan yang memerlukan dukungan.\n"+
+"Aturan: Jangan beri solusi jadi untuk murid — beri pertanyaan penuntun saja. Jangan meminta atau memakai data pribadi murid. Sesuaikan bahasa dengan usia murid.\n"+
+"Cek mutu: Di akhir, periksa sendiri jawabanmu — apakah aman, sesuai waktu dan sarana, dan benar-benar mencapai tujuan pembelajaran? Tulis hasil cekmu dalam 3 baris.";
+
+  var html =
+  "<h1>Rencana Pembelajaran Mendalam (RPM)</h1>"+
+  "<p class='tengah'><b>"+esc(topik)+"</b></p>"+
+  "<table class='ident'>"+
+  "<tr><th>Nama guru</th><td>"+esc(guru)+"</td></tr>"+
+  "<tr><th>Sekolah</th><td>"+esc(sekolah)+"</td></tr>"+
+  "<tr><th>Jenjang / Fase / Kelas</th><td>"+esc(jenjang)+"</td></tr>"+
+  "<tr><th>Mata pelajaran</th><td>"+esc(mapel)+"</td></tr>"+
+  "<tr><th>Semester / Tahun pelajaran</th><td>"+esc(semester)+" / "+esc(tahun)+"</td></tr>"+
+  "<tr><th>Materi pokok</th><td>"+esc(materi)+"</td></tr>"+
+  "<tr><th>Topik kontekstual</th><td>"+esc(topik)+"</td></tr>"+
+  "<tr><th>Model pembelajaran</th><td>"+esc(model.nama)+"</td></tr>"+
+  "<tr><th>Waktu</th><td>"+esc(v("k6")||"—")+"</td></tr></table>"+
+
+  "<h2>A. Identifikasi</h2>"+
+  "<h3>Kesiapan peserta didik</h3><p>"+esc(v("kesiapan")||"—")+"</p>"+
+  "<h3>Karakteristik materi</h3><p>"+esc(v("karakter")||"—")+"</p>"+
+  "<h3>Dimensi Profil Lulusan yang dituju</h3>"+
+  (dimensi.length ? "<ul>"+li(dimensi.map(esc))+"</ul>" : "<p>— (belum dipilih)</p>")+
+
+  "<h2>B. Desain Pembelajaran</h2>"+
+  "<h3>Capaian Pembelajaran (CP)</h3><p>"+esc(v("cp")||"—")+"</p>"+
+  "<h3>Lintas disiplin ilmu</h3><p>"+esc(v("lintas")||"—")+"</p>"+
+  "<h3>Tujuan Pembelajaran (TP)</h3><p>"+esc(tp)+"</p>"+
+  "<h3>Topik kontekstual</h3><p>"+esc(topik)+" — masalah nyata yang dekat dengan kehidupan murid dan menjadi pintu masuk materi «"+esc(materi)+"».</p>"+
+  "<h3>Kerangka pembelajaran</h3><ul>"+li([
+    "<b>Praktik pedagogis:</b> model "+esc(model.nama)+" dalam alur Memahami–Mengaplikasi–Merefleksi; guru sebagai fasilitator yang mengajukan pertanyaan penuntun.",
+    "<b>Kemitraan pembelajaran:</b> murid bekerja berkelompok; pengguna solusi ("+esc(v("k9")||"warga sekolah")+") dilibatkan sebagai pemberi masukan pada tahap uji/presentasi.",
+    "<b>Lingkungan pembelajaran:</b> ruang kelas dan lingkungan sekolah yang aman, tertib, dan mendukung pengamatan langsung; batasan: "+esc(v("k8")||"—")+".",
+    "<b>Pemanfaatan digital:</b> gawai/spreadsheet/formulir hanya bila tersedia dan menunjang pengumpulan serta pengolahan data; tanpa gawai pun kegiatan tetap berjalan dengan alat sederhana ("+esc(v("k5")||"bahan yang ada")+")."
+  ])+"</ul>"+
+  "<h3>Prinsip Pembelajaran Mendalam</h3><p>"+esc(prinsip.length?prinsip.join(", "):"—")+
+  ". Murid sadar tujuan belajarnya (berkesadaran), materi terhubung ke kehidupan nyata (bermakna), dan kegiatan dirancang menantang namun menyenangkan (menggembirakan).</p>"+
+  "<h3>Level berpikir tingkat tinggi (HOTS)</h3><p>"+esc(hots)+"</p>"+
+
+  stemSection+
+
+  "<h2>C. Pengalaman Belajar</h2>"+
+  "<table><thead><tr><th style='width:38%'>Tahap &amp; kegiatan murid</th><th>Peran guru</th><th style='width:24%'>Bukti belajar</th></tr></thead><tbody>"+
+  "<tr><td><b>Pembuka</b><br>Murid menyimak pemantik tentang «"+esc(topik)+"», menyampaikan pengalaman dan dugaan awal, serta menyepakati tujuan dan aturan keselamatan kegiatan.</td>"+
+  "<td>Guru membuka dengan salam/doa, apersepsi, menyampaikan tujuan pembelajaran dengan bahasa murid, dan menegaskan batasan: "+esc(v("k8")||"—")+".</td>"+
+  "<td>Dugaan awal murid tercatat di LKPD.</td></tr>"+
+  "<tr><td><b>Memahami</b><br>Murid menggali konsep «"+esc(materi)+"» melalui pengamatan, bacaan singkat, dan diskusi; murid menghubungkan konsep dengan masalah «"+esc(topik)+"».</td>"+
+  "<td>Guru mengajukan pertanyaan penuntun, meluruskan miskonsepsi, dan memastikan setiap murid memahami konsep inti sebelum berkarya.</td>"+
+  "<td>Catatan konsep dan pertanyaan murid pada LKPD.</td></tr>"+
+  "<tr><td colspan='3'><b>Mengaplikasi</b> — sintaks model "+esc(model.nama)+"</td></tr>"+
+  sintaksRows+
+  "<tr><td><b>Merefleksi</b><br>Murid menilai proses dan hasil kelompoknya: apa yang berhasil, apa yang perlu diperbaiki, dan apa yang dipelajari tentang «"+esc(materi)+"».</td>"+
+  "<td>Guru memandu refleksi dengan pertanyaan terbuka dan memberi penguatan pada strategi, bukan hanya jawaban akhir.</td>"+
+  "<td>Tulisan refleksi singkat tiap murid/kelompok.</td></tr>"+
+  "<tr><td><b>Penutup</b><br>Murid menyimpulkan pembelajaran, menyampaikan tindak lanjut, dan membereskan alat/bahan.</td>"+
+  "<td>Guru menegaskan kesimpulan, memberi apresiasi, menyampaikan rencana pertemuan berikut, dan menutup dengan doa/salam.</td>"+
+  "<td>Kesimpulan kelas dan daftar tindak lanjut.</td></tr></tbody></table>"+
+
+  "<h2>D. Asesmen</h2>"+
+  "<h3>Asesmen awal (diagnostik/formatif)</h3><p>Pertanyaan pemantik dan dugaan awal murid pada tahap Pembuka–Memahami untuk memetakan pengetahuan awal dan miskonsepsi tentang «"+esc(materi)+"». Hasilnya dipakai guru untuk mengelompokkan murid dan menentukan dukungan yang diperlukan.</p>"+
+  "<h3>Asesmen proses (formatif)</h3><p>Observasi guru selama Mengaplikasi (kerja sama, ketepatan data, keselamatan), umpan balik lisan pada tiap tahap sintaks, dan pemeriksaan catatan LKPD. Murid diberi kesempatan memperbaiki rancangan berdasarkan umpan balik.</p>"+
+  "<h3>Asesmen akhir (sumatif)</h3><p>Produk/solusi kelompok beserta presentasi kepada pengguna ("+esc(v("k9")||"warga sekolah")+"), dinilai dengan rubrik berikut; dilengkapi refleksi individu murid.</p>"+
+  "<table><thead><tr><th>Aspek</th><th>1 — Perlu bimbingan</th><th>2 — Berkembang</th><th>3 — Cakap</th><th>4 — Mahir</th></tr></thead><tbody>"+
+  "<tr><td><b>Pemahaman konsep</b></td><td>Konsep belum tepat</td><td>Konsep sebagian tepat</td><td>Konsep tepat dan dijelaskan</td><td>Konsep tepat, dijelaskan, dan dikaitkan ke situasi lain</td></tr>"+
+  "<tr><td><b>Data / bukti</b></td><td>Data tidak lengkap/tidak jujur</td><td>Data ada tetapi belum rapi</td><td>Data lengkap, rapi, dan dipakai mengambil keputusan</td><td>Data lengkap, diolah (tabel/grafik), dan ditafsirkan dengan benar</td></tr>"+
+  "<tr><td><b>Rancangan &amp; perbaikan</b></td><td>Rancangan belum berfungsi</td><td>Rancangan berfungsi sebagian</td><td>Rancangan berfungsi dan diuji</td><td>Rancangan berfungsi, diuji, dan diperbaiki berdasarkan masukan</td></tr>"+
+  "<tr><td><b>Kolaborasi &amp; komunikasi</b></td><td>Didominasi satu murid</td><td>Sebagian anggota terlibat</td><td>Semua terlibat; presentasi jelas</td><td>Semua terlibat; presentasi jelas dan menanggapi pertanyaan dengan baik</td></tr>"+
+  "<tr><td><b>Refleksi</b></td><td>Refleksi sangat umum</td><td>Menyebut keberhasilan/kendala</td><td>Menyebut keberhasilan, kendala, dan penyebabnya</td><td>Refleksi mendalam disertai rencana perbaikan yang konkret</td></tr></tbody></table>"+
+
+  "<h2>E. Diferensiasi, Keamanan, dan Etika</h2><ul>"+li([
+    "<b>Murid yang memerlukan dukungan:</b> lembar panduan bertahap, contoh sebagian (bukan jawaban jadi), pasangan belajar, dan waktu tambahan.",
+    "<b>Murid yang cepat:</b> tantangan lanjutan — membandingkan dua solusi, menguji variabel lain, atau membantu kelompok lain sebagai tutor sebaya.",
+    "<b>Keamanan:</b> "+esc(v("k8")||"kegiatan mengikuti aturan keselamatan sekolah")+". Guru memeriksa alat/bahan sebelum kegiatan dimulai.",
+    "<b>Etika data:</b> data dicatat apa adanya; survei/pengamatan tidak memakai nama dan data pribadi murid; hasil ditampilkan sebagai data gabungan.",
+    "<b>Etika AI:</b> AI dipakai guru untuk menyiapkan rancangan dan pertanyaan penuntun, bukan untuk mengerjakan tugas murid; seluruh hasil AI diperiksa guru."
+  ])+"</ul>"+
+
+  "<h2>F. LKPD Ringkas</h2><ol>"+li([
+    "Tuliskan dugaan awal kelompokmu tentang «"+esc(topik)+"». Apa yang membuatmu menduga demikian?",
+    "Konsep apa dari materi «"+esc(materi)+"» yang paling berkaitan dengan masalah ini? Jelaskan dengan bahasamu sendiri.",
+    "Data apa saja yang kelompokmu kumpulkan? Sajikan dalam tabel yang rapi.",
+    "Olah datamu (hitung/sajikan dalam grafik). Pola apa yang kamu temukan?",
+    "Solusi apa yang kelompokmu usulkan untuk "+esc(v("k9")||"pengguna solusi")+"? Mengapa solusi itu dipilih berdasarkan datamu?",
+    "Setelah menguji/presentasi, apa masukan yang diterima dan perbaikan apa yang kelompokmu lakukan?"
+  ])+"</ol>"+
+
+  "<h2>G. Prompt AI Siap Salin (Rumus 5 Kunci)</h2>"+
+  "<p>Salin prompt berikut ke aplikasi AI pilihan Bapak/Ibu untuk memperdalam rancangan ini. Periksa kembali hasilnya sebelum dipakai.</p>"+
+  "<div class='promptbox'>"+esc(promptAI)+"</div>"+
+
+  "<h2>H. Refleksi Guru</h2><ul>"+li([
+    "Apakah tujuan pembelajaran tercapai? Bukti apa yang menunjukkannya?",
+    "Tahap mana yang paling hidup dan tahap mana yang perlu diperbaiki?",
+    "Miskonsepsi apa yang muncul dan bagaimana menanganinya pada pertemuan berikut?",
+    "Apakah waktu, sarana, dan batasan ("+esc(v("k8")||"—")+") sudah sesuai? Apa penyesuaiannya?",
+    "Apa tindak lanjut untuk murid yang belum mencapai tujuan dan yang sudah melampauinya?"
+  ])+"</ul>"+
+
+  "<div class='ttd'><p>"+esc(sekolah)+", ....................</p><p>Guru mata pelajaran,</p>"+
+  "<p class='nama'>"+esc(guru)+"</p></div>";
+
+  $("hasil").innerHTML = html;
+  $("hasilWrap").style.display = "block";
+  save();
+  $("hasilWrap").scrollIntoView({behavior:"smooth", block:"start"});
+  toast("Rencana lengkap selesai — klik dokumen untuk menyunting.");
+}
+
+function hasilText(){ return $("hasil").innerText.replace(/\n{3,}/g,"\n\n").trim(); }
+function download(name, content, type){
+  var blob = new Blob([content], {type:type});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+}
+function fileBase(){
+  var t = (v("topik")||"rencana-pembelajaran-mendalam").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+  return "RPM-" + (t||"pembelajaran-mendalam");
+}
+
+document.querySelectorAll(".preset").forEach(function(btn){
+  btn.addEventListener("click", function(){ applyPreset(btn.getAttribute("data-preset")); });
+});
+$("model").addEventListener("change", renderSintaks);
+$("formRPM").addEventListener("input", save);
+$("formRPM").addEventListener("submit", function(e){ e.preventDefault(); generate(); });
+$("btnReset").addEventListener("click", function(){
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  applyPreset("sd"); toast("Isian diatur ulang ke contoh SD Kantin Sehat Cepat.");
+});
+$("btnSalin").addEventListener("click", function(){
+  var text = hasilText();
+  function done(){ toast("Hasil tersalin — siap ditempel di Word/Google Docs."); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){ toast("Penyalinan otomatis gagal — blok teks lalu salin manual."); }
+    ta.remove();
+  }
+});
+$("btnDoc").addEventListener("click", function(){
+  var doc = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'><head><meta charset='utf-8'><title>RPM</title>"+
+    "<style>body{font-family:Georgia,serif}table{border-collapse:collapse;width:100%}th,td{border:1px solid #666;padding:6px;text-align:left}h1{text-align:center}.promptbox{border:1px dashed #0e7c7b;padding:12px;white-space:pre-wrap}.ttd{text-align:right;margin-top:36px}.ttd .nama{margin-top:64px;font-weight:bold;text-decoration:underline}</style></head><body>"+
+    $("hasil").innerHTML + "</body></html>";
+  download(fileBase()+".doc", "﻿"+doc, "application/msword");
+  toast("Dokumen Word terunduh.");
+});
+$("btnTxt").addEventListener("click", function(){
+  download(fileBase()+".txt", hasilText(), "text/plain;charset=utf-8");
+  toast("Berkas teks terunduh.");
+});
+$("btnCetak").addEventListener("click", function(){
+  if(!$("hasil").innerHTML.trim()){ generate(); }
+  var judulAsli = document.title;
+  document.title = fileBase();
+  toast("Membuka jendela PDF — pilih \u201CSimpan sebagai PDF\u201D, kertas A4, centang Grafik latar belakang.");
+  setTimeout(function(){
+    try{ window.focus(); window.print(); }
+    catch(e){
+      toast("Jendela PDF tidak terbuka di tampilan ini. Buka berkas HTML-nya di browser, lalu tekan Ctrl+P (di HP: menu browser → Cetak) dan pilih \u201CSimpan sebagai PDF\u201D.");
+    }
+    setTimeout(function(){ document.title = judulAsli; }, 600);
+  }, 450);
+});
+
+if(!restore()){ applyPreset("sd", true); }
+renderSintaks();
+</script>
+
+<!-- ZOOM-PRESENTASI-MERDEKA-SINAU -->
+<style id="zoom-presentasi-style">
+  /* Dasar lebih besar & kontras agar terbaca saat dibagikan di Zoom */
+  html{font-size:18px}
+  body{font-size:17px;color:#101820}
+  input,select,textarea,button{font-size:16px}
+  label{color:#0b2a52}
+  #zoomToolbar{position:fixed;right:14px;bottom:14px;z-index:99999;display:flex;gap:8px;align-items:center;background:#111827;color:#fff;border:3px solid #f6c453;border-radius:16px;padding:10px;box-shadow:0 12px 36px rgba(0,0,0,.45);font-family:Arial,sans-serif}
+  #zoomToolbar button{min-height:52px;padding:10px 16px;border-radius:12px;border:2px solid #fff;background:#f6c453;color:#111827;font-size:18px;font-weight:800;cursor:pointer}
+  #zoomToolbar button.secondary{background:#fff;color:#111827;min-width:52px}
+  #zoomToolbar button:focus-visible{outline:4px solid #00c2ff;outline-offset:2px}
+  body.mode-presentasi{zoom:var(--zoom-presentasi,1.35);background:#ffffff;color:#000000;--ink:#000000;--muted:#243447;--line:#7d94a8;--bg:#ffffff;--card:#ffffff}
+  body.mode-presentasi label,body.mode-presentasi .hint,body.mode-presentasi p,body.mode-presentasi li,body.mode-presentasi td,body.mode-presentasi th{font-size:18px!important;line-height:1.6!important;color:#111827}
+  body.mode-presentasi input,body.mode-presentasi select,body.mode-presentasi textarea{font-size:19px!important;min-height:54px!important;border:2px solid #334155!important;color:#000!important;background:#fff!important}
+  body.mode-presentasi button{font-size:18px!important;min-height:54px!important;font-weight:800}
+  body.mode-presentasi h1{font-size:44px!important;line-height:1.15!important}
+  body.mode-presentasi h2{font-size:28px!important;line-height:1.25!important;color:#071f3d!important}
+  body.mode-presentasi h3{font-size:23px!important}
+  body.mode-presentasi .card,body.mode-presentasi section,body.mode-presentasi article{border:2px solid #94a3b8}
+  body.mode-presentasi #zoomToolbar{zoom:.78}
+  @media print{#zoomToolbar{display:none!important}body.mode-presentasi{zoom:1!important}}
+</style>
+<div id="zoomToolbar" aria-label="Kontrol tampilan Zoom">
+  <button type="button" class="secondary" id="zoomMinus" title="Perkecil tampilan">A−</button>
+  <button type="button" id="zoomPresentBtn">🎥 Mode Presentasi</button>
+  <button type="button" class="secondary" id="zoomPlus" title="Perbesar tampilan">A+</button>
+  <button type="button" class="secondary" id="zoomFullBtn" title="Layar penuh">⛶</button>
+</div>
+<script id="zoom-presentasi-script">
+(function(){
+  var key='merdekaSinauZoomPresentasi:'+location.pathname;
+  var levels=[1.15,1.3,1.45,1.6,1.8], idx=2;
+  try{var saved=parseInt(localStorage.getItem(key+':idx'),10); if(!isNaN(saved)&&saved>=0&&saved<levels.length)idx=saved;}catch(e){}
+  function apply(){
+    document.body.style.setProperty('--zoom-presentasi',levels[idx]);
+    try{localStorage.setItem(key+':idx',String(idx));}catch(e){}
+    var b=document.getElementById('zoomPresentBtn');
+    if(b)b.textContent=document.body.classList.contains('mode-presentasi')?'✓ Presentasi Aktif':'🎥 Mode Presentasi';
+  }
+  function toggle(force){
+    if(typeof force==='boolean')document.body.classList.toggle('mode-presentasi',force);
+    else document.body.classList.toggle('mode-presentasi');
+    apply();
+  }
+  document.getElementById('zoomPresentBtn').addEventListener('click',function(){toggle();});
+  document.getElementById('zoomPlus').addEventListener('click',function(){idx=Math.min(levels.length-1,idx+1);toggle(true);});
+  document.getElementById('zoomMinus').addEventListener('click',function(){idx=Math.max(0,idx-1);toggle(true);});
+  document.getElementById('zoomFullBtn').addEventListener('click',function(){
+    toggle(true);
+    if(document.fullscreenElement)document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.altKey&&(e.key==='p'||e.key==='P')){e.preventDefault();toggle();}
+    if(e.altKey&&(e.key==='+'||e.key==='=')){e.preventDefault();idx=Math.min(levels.length-1,idx+1);toggle(true);}
+    if(e.altKey&&e.key==='-'){e.preventDefault();idx=Math.max(0,idx-1);toggle(true);}
+  });
+  var q=new URLSearchParams(location.search);
+  if(q.has('presentasi')||q.has('demo')||q.has('zoom'))toggle(true); else apply();
+})();
+</script>
+<!-- /ZOOM-PRESENTASI-MERDEKA-SINAU -->
+
+
+<!-- DEMO-TERBATAS-MERDEKA-SINAU -->
+<style id="demo-lock-style">
+  #demoBanner{position:sticky;top:0;z-index:99998;background:#b91c1c;color:#fff;text-align:center;font-family:Arial,sans-serif;font-size:20px;font-weight:900;padding:14px 16px;line-height:1.4}
+  #demoBanner a{color:#fde68a;text-decoration:underline}
+  /* Hasil hanya pratinjau awal, sisanya dikunci */
+  #hasil,#docPreview{max-height:460px!important;overflow:hidden!important;position:relative!important;filter:blur(1.2px);user-select:none!important}
+  #editorList>*:nth-child(n+4){filter:blur(7px)!important;pointer-events:none!important;user-select:none!important}
+  #demoLock{max-width:900px;margin:18px auto;background:#111827;color:#fff;border:4px solid #f6c453;border-radius:20px;padding:28px;text-align:center;font-family:Arial,sans-serif;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+  #demoLock h2{color:#fde68a!important;font-size:34px!important;margin:0 0 12px}
+  #demoLock p{font-size:20px!important;line-height:1.55;color:#fff}
+  #demoLock a{display:inline-block;background:#f6c453;color:#111827;font-size:22px;font-weight:900;padding:16px 26px;border-radius:14px;text-decoration:none;margin-top:10px}
+  button.demo-disabled{opacity:.45!important;filter:grayscale(1)}
+  @media print{body{display:none!important}}
+</style>
+<div id="demoBanner">🔒 MODE DEMO TERBATAS — hasil lengkap dikunci. <a href="https://lynk.id/rudolf/j6x01do1vwve" target="_blank" rel="noopener">Beli versi penuh Rp49.000</a></div>
+<script id="demo-lock-script">
+(function(){
+  document.title='DEMO — '+document.title;
+  document.body.classList.add('mode-presentasi');
+  var lock=document.createElement('div'); lock.id='demoLock';
+  lock.innerHTML='<h2>🔒 Hasil Lengkap Terkunci</h2><p>Ini hanya demo. Peserta dapat mencoba formulir dan melihat pratinjau awal.<br>Versi penuh membuka seluruh hasil, kunci jawaban/rubrik, salin, unduh Word, dan cetak PDF.</p><a href="https://lynk.id/rudolf/j6x01do1vwve" target="_blank" rel="noopener">Beli Versi Penuh Rp49.000</a>';
+  var anchor=document.getElementById('hasilWrap')||document.getElementById('docPreview');
+  if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(lock,anchor.nextSibling); else document.body.appendChild(lock);
+  function guard(){
+    document.querySelectorAll('button,a').forEach(function(el){
+      var t=(el.textContent||'').toLowerCase();
+      if(/unduh|download|salin|copy|cetak|print|pdf|word|prompt ai/.test(t)&&!el.closest('#demoLock')&&!el.closest('#demoBanner')){
+        el.classList.add('demo-disabled'); el.setAttribute('aria-disabled','true');
+        if(!el.dataset.demoGuard){el.dataset.demoGuard='1';el.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();lock.scrollIntoView({behavior:'smooth',block:'center'});alert('Mode demo: hasil lengkap, salin, unduh, dan cetak dikunci. Beli versi penuh untuk membuka.');},true);}
+      }
+    });
+  }
+  guard(); new MutationObserver(guard).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&(e.key==='p'||e.key==='s')){e.preventDefault();alert('Mode demo: cetak dan simpan dikunci.');}});
+  document.addEventListener('copy',function(e){if(e.target.closest&&e.target.closest('#hasil,#docPreview,#editorList'))e.preventDefault();});
+})();
+</script>
+<!-- /DEMO-TERBATAS-MERDEKA-SINAU -->
+
+</body>
+</html>
